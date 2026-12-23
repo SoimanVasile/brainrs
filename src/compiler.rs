@@ -2,7 +2,7 @@ use std::{collections::VecDeque, fs::OpenOptions, io::{BufRead, BufReader}, path
 
 use crate::{bytecode::ByteCode, errors::CompilerErrors, operators::Operators};
 
-struct Compiler{
+pub struct Compiler{
     bytecode: ByteCode,
     stack: VecDeque<u64>,
     index: u64,
@@ -26,7 +26,10 @@ impl Compiler{
 
         let mut read = BufReader::new(fd);
         let mut buf = String::with_capacity(1<<10);
-        while let Ok(_) = read.read_line(&mut buf){
+        while let Ok(bytes) = read.read_line(&mut buf){
+            if bytes.eq(&0){
+                break;
+            }
             compile.parse_line(&buf)?;
             buf.clear()
         }
