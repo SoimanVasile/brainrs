@@ -24,4 +24,12 @@ impl ByteCode{
     pub fn iter(&self) -> Iter<'_, Operators>{
         self.ops.iter()
     }
+
+    pub fn len(&self) -> usize{
+        self.ops.len()
+    }
+
+    pub fn get(&self, index: usize) -> Option<&Operators>{
+        self.ops.get(index)
+    }
 }
