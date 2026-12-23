@@ -1,4 +1,5 @@
 use crate::run::Run;
+use std::env;
 
 pub mod operators;
 pub mod compiler;
@@ -8,7 +9,9 @@ pub mod interpreter;
 pub mod run;
 
 fn main() {
-    let path = "test.bf";
+    let path = env::args()
+        .nth(1)
+        .expect("Usage: brainrs <file.bf>");
 
     Run::run_program(path);
 }
