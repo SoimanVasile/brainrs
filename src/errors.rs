@@ -1,4 +1,4 @@
-
+#[derive(Debug)]
 pub enum CompilerErrors{
     MismatchedBrackets,
     IOError(std::io::Error),
